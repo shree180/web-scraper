@@ -1,0 +1,32 @@
+{
+  "proxyType": "serp-api",
+  "zone": "amazon-search",
+  "country": "us",
+  "sessionType": "sequential",
+  "unlocker": {
+    "enabled": true,
+    "mode": "auto",
+    "retryOnBlock": true,
+    "maxRetries": 2
+  },
+  "dns": {
+    "remote": true
+  },
+  "headers": {
+    "x-br-residential": true
+  },
+  "rateLimit": {
+    "requestsPerMinute": 20,
+    "backoffMultiplier": 2,
+    "maxBackoffMs": 30000
+  },
+  "credentials": {
+    "customerId": "${BRIGHTDATA_CUSTOMER_ID}",
+    "apiToken": "${BRIGHTDATA_API_TOKEN}"
+  },
+  "notes": {
+    "zoneSetup": "Create zone 'amazon-search' in Bright Data dashboard with SERP API enabled",
+    "proxyAddress": "brd.superproxy.io:33335",
+    "auth": "customer-{customer_id}-zone-{zone_name}-country-{country}"
+  }
+}

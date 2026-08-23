@@ -1,0 +1,135 @@
+{
+  "name": "amazon-product-search",
+  "description": "Scrapes Amazon product search results for a given keyword",
+  "version": "1.0.0",
+  "created": "2026-08-16",
+  "startUrls": [
+    "https://www.amazon.com/s?k={search_term}"
+  ],
+  "pagination": {
+    "type": "url-param",
+    "param": "page",
+    "start": 1,
+    "maxPages": 20,
+    "stopCondition": {
+      "noResults": true,
+      "selector": "div[data-component-type='s-search-result']"
+    }
+  },
+  "proxy": {
+    "configPath": "../config/proxy.json"
+  },
+  "request": {
+    "method": "GET",
+    "headers": {
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+      "Accept-Language": "en-US,en;q=0.9",
+      "Accept-Encoding": "gzip, deflate, br",
+      "Connection": "keep-alive"
+    },
+    "delay": {
+      "min": 2000,
+      "max": 5000
+    },
+    "timeout": 30000,
+    "retries": 3
+  },
+  "selectors": {
+    "productCard": {
+      "type": "element",
+      "selector": "div[data-component-type='s-search-result'][data-asin]:not([data-asin=''])"
+    },
+    "asin": {
+      "type": "attribute",
+      "parent": "productCard",
+      "selector": "@data-asin"
+    },
+    "title": {
+      "type": "text",
+      "parent": "productCard",
+      "selector": "a.a-link-normal span.a-text-normal",
+      "fallback": "h2 a span"
+    },
+    "price": {
+      "type": "text",
+      "parent": "productCard",
+      "selector": ".a-price .a-offscreen",
+      "fallback": "span.a-price span.a-offscreen",
+      "transform": "parsePrice"
+    },
+    "rating": {
+      "type": "text",
+      "parent": "productCard",
+      "selector": "i.a-icon-star-small span.a-icon-alt",
+      "fallback": "i[class*='a-icon-star'] span.a-icon-alt",
+      "transform": "parseRating",
+      "nullable": true
+    },
+    "reviewCount": {
+      "type": "text",
+      "parent": "productCard",
+      "selector": "a.s-underline-text span.a-size-base",
+      "fallback": "span[data-component-type='s-client-side-analytics'] span.a-size-base",
+      "transform": "parseReviewCount",
+      "nullable": true
+    },
+    "imageUrl": {
+      "type": "attribute",
+      "parent": "productCard",
+      "selector": "img.s-image",
+      "attr": "src",
+      "fallback": {
+        "selector": "img[data-image-latency='s-product-image']",
+        "attr": "src"
+      }
+    },
+    "productUrl": {
+      "type": "derived",
+      "formula": "concat('https://www.amazon.com/dp/', asin)"
+    }
+  },
+  "transforms": {
+    "parsePrice": {
+      "type": "regex",
+      "pattern": "[\\d,]+\\.?\\d*",
+      "output": "number"
+    },
+    "parseRating": {
+      "type": "regex",
+      "pattern": "([\\d.]+) out of",
+      "group": 1,
+      "output": "number"
+    },
+    "parseReviewCount": {
+      "type": "number",
+      "removeCommas": true
+    }
+  },
+  "output": {
+    "format": "jsonl",
+    "filePath": "../data/amazon-products-{search_term}-{timestamp}.jsonl",
+    "schema": "../schemas/amazon-product.schema.json"
+  },
+  "phases": {
+    "phase1": {
+      "name": "core",
+      "fields": ["asin", "title", "price", "productUrl"],
+      "description": "Minimal reliable fields for initial validation"
+    },
+    "phase2": {
+      "name": "extended",
+      "fields": ["asin", "title", "price", "rating", "reviewCount", "imageUrl", "productUrl"],
+      "description": "Full schema after core validation passes"
+    }
+  },
+  "currentPhase": "phase1",
+  "selfHeal": {
+    "enabled": true,
+    "triggerOn": {
+      "nullRate": 0.1,
+      "selectorNotFound": true
+    },
+    "strategy": "fallback-selector-first",
+    "maxAttempts": 3
+  }
+}
