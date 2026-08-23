@@ -1,0 +1,47 @@
+[
+  {
+    "title": "HP Essential 2026 Laptop, Office 365, Copilot AI, 4GB RAM, Intel Processor | Windows 11 Home S, WiFi 6 & Bluetooth, Camera, Fast Charge, Longtime battery life, Portable Design for Office & Student",
+    "price": {
+      "value": 299.99,
+      "currency": "USD",
+      "symbol": "$"
+    },
+    "product_url": "https://www.amazon.com/HP-Essential-Laptop-Copilot-Processor/dp/B0GSTPGQQX/ref=sr_1_1?dib=eyJ2IjoiMSJ9.oW2M_U2etcxngRjgtEcCEaMaysSDqMtanD7aOHpD7gIDPOquM54nQksCYDNraBY5oVuvjXEmDp-vhh9IDnBu6A14bdkM3ujSJYQkmclgzT1rQ4pc8Sn0TF_irGKfwHGBOKcLBwGgQ3JJT2NYnL8mVAnvwsdxBuH6bLNPyGIM-rSwO2xiOvIc9NLuQOssPbcn61_uk6CHUA49QgSa4SbkJandsNF-dNzLgpYIFt8AODQ.sU3j2zDOT4_K1cK_ztAqHfs7thW4hGWBl77quMPGcd0&dib_tag=se&keywords=laptop&qid=1786949742&sr=8-1",
+    "rating": 4.2,
+    "review_count": 118,
+    "image_url": "https://m.media-amazon.com/images/I/810dykSnhtL._AC_UY218_.jpg",
+    "input": {
+      "url": "https://www.amazon.com/s?k=laptop"
+    }
+  },
+  {
+    "title": "HP OmniBook 3 16 inch Laptop PC, 2K Touchscreen, AMD Ryzen 3 30, 8 GB RAM, 256 GB SSD, AMD Radeon 610M GPU, Windows 11 Home, Mica Silver, 16-by0199nr",
+    "price": {
+      "value": 449.99,
+      "currency": "USD",
+      "symbol": "$"
+    },
+    "product_url": "https://www.amazon.com/HP-OmniBook-Touchscreen-Windows-16-by0199nr/dp/B0GQB1C381/ref=sr_1_2?dib=eyJ2IjoiMSJ9.oW2M_U2etcxngRjgtEcCEaMaysSDqMtanD7aOHpD7gIDPOquM54nQksCYDNraBY5oVuvjXEmDp-vhh9IDnBu6A14bdkM3ujSJYQkmclgzT1rQ4pc8Sn0TF_irGKfwHGBOKcLBwGgQ3JJT2NYnL8mVAnvwsdxBuH6bLNPyGIM-rSwO2xiOvIc9NLuQOssPbcn61_uk6CHUA49QgSa4SbkJandsNF-dNzLgpYIFt8AODQ.sU3j2zDOT4_K1cK_ztAqHfs7thW4hGWBl77quMPGcd0&dib_tag=se&keywords=laptop&qid=1786949742&sr=8-2",
+    "rating": 4.6,
+    "review_count": 32,
+    "image_url": "https://m.media-amazon.com/images/I/71+WKmQWrsL._AC_UY218_.jpg",
+    "input": {
+      "url": "https://www.amazon.com/s?k=laptop"
+    }
+  },
+  {
+    "title": "HP 14 Laptop for Students and Home Use, Intel Processor N150, 16GB RAM | 128GB UFS+256GB MSD, 14\" HD Display, Wi-Fi 6, 1-Year Microsoft 365, Copilot AI Key, Lightweight, Sky Blue, W/Mouse",
+    "price": {
+      "value": 379.99,
+      "currency": "USD",
+      "symbol": "$"
+    },
+    "product_url": "https://www.amazon.com/HP-Laptop-Students-Intel-Processor/dp/B0H8Y6KX3W/ref=sr_1_3?dib=eyJ2IjoiMSJ9.oW2M_U2etcxngRjgtEcCEaMaysSDqMtanD7aOHpD7gIDPOquM54nQksCYDNraBY5oVuvjXEmDp-vhh9IDnBu6A14bdkM3ujSJYQkmclgzT1rQ4pc8Sn0TF_irGKfwHGBOKcLBwGgQ3JJT2NYnL8mVAnvwsdxBuH6bLNPyGIM-rSwO2xiOvIc9NLuQOssPbcn61_uk6CHUA49QgSa4SbkJandsNF-dNzLgpYIFt8AODQ.sU3j2zDOT4_K1cK_ztAqHfs7thW4hGWBl77quMPGcd0&dib_tag=se&keywords=laptop&qid=1786949742&sr=8-3",
+    "rating": 5,
+    "review_count": 6,
+    "image_url": "https://m.media-amazon.com/images/I/81LL-eiorxL._AC_UY218_.jpg",
+    "input": {
+      "url": "https://www.amazon.com/s?k=laptop"
+    }
+  }
+]
