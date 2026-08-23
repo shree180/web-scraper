@@ -83,3 +83,20 @@ export function computeQuality(rows: ProductRow[]): QualityReport {
     healthScore,
   };
 }
+
+export function countTypeErrors(rows: ProductRow[]): number {
+  let errors = 0;
+  for (const r of rows) {
+    if (r.rating !== null && typeof r.rating !== "number") errors++;
+    if (r.review_count !== null && typeof r.review_count !== "number") errors++;
+    if (
+      r.price !== null &&
+      typeof r.price !== "number" &&
+      typeof r.price !== "object"
+    )
+      errors++;
+    if (typeof r.product_url !== "string") errors++;
+    if (typeof r.title !== "string") errors++;
+  }
+  return errors;
+}
